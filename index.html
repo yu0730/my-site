@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人作品集 | Product Owner &amp; AIoT 工程師</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #4f46e5;
+      --primary-soft: #eff6ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.06) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(79, 70, 229, 0.06) 0px, transparent 50%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 88px 0 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px -6px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-placeholder {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card .role {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header .eyebrow {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    /* About & Skills */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item {
+      padding-left: 16px;
+      border-left: 2px solid var(--primary-soft);
+      margin-bottom: 16px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item .date {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      margin: 2px 0;
+    }
+
+    .timeline-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .project-category {
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .project-year {
+      color: var(--muted);
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .copy-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 56px;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-btn {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 5%;
+        gap: 14px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .grid-2,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Portfolio</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="切換選單">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">關於我</a>
+        <a href="#skills">技術能力</a>
+        <a href="#projects">精選作品</a>
+        <a href="#contact">聯絡方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge">AIoT · 智慧製造 · Product Owner</div>
+        <h1>結合<span>技術實作</span>與產品思維，打造以人為本的智慧系統</h1>
+        <p>
+          畢業於義守大學資訊工程學系，具備物聯網硬體整合、AI 數據分析與對話式機器人開發經驗。
+          目前參與經濟部 AI 新秀計畫，朝跨領域 Product Owner 與智慧應用整合方向發展。
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">瀏覽精選作品</a>
+          <a href="#contact" class="btn btn-outline">聯絡我</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="avatar-placeholder">PO</div>
+        <h3>你的名字（可自行替換）</h3>
+        <div class="role">Product Owner 儲備 / AIoT 應用開發</div>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          擅長在軟硬體整合、使用者體驗與數據決策之間搭建橋樑，享受從 0 到 1 驗證想法與解決問題的過程。
+        </p>
+        <div class="quick-stats">
+          <div class="stat-item">
+            <strong>6+ 項</strong>
+            <span>軟硬體與 AI 專案</span>
+          </div>
+          <div class="stat-item">
+            <strong>TOEIC 550</strong>
+            <span>持續進修商用英文</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-header">
+        <div class="eyebrow">About</div>
+        <h2>學經歷與培訓歷程</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>教育與專業培訓</h3>
+          <div class="timeline-item">
+            <div class="date">2026/10 — 進行中</div>
+            <h4>經濟部 AI 新秀計畫</h4>
+            <p>學習工廠大數據處理、自動化 SPC（Cp/Cpk）、電腦視覺瑕疵檢測、預測性維護（XGBoost/LightGBM）與生成式 AI（RAG / LangChain / Agent）。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2026/07</div>
+            <h4>勞動部產業新尖兵計畫 — 物聯網大數據雲端科技培訓班</h4>
+            <p>完成團隊專題「走出睏境 無感式睡眠監測與減壓反饋系統」，榮獲佳作。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2026/06 畢業</div>
+            <h4>義守大學 資訊工程學系</h4>
+            <p>畢業專題開發低成本可攜式 PPG 心率與血氧量測預警系統，獲指導教授肯定。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>核心定位與證照</h3>
+          <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 16px;">
+            比起單純撰寫程式碼，我更樂於理解使用者需求、串聯跨團隊溝通並透過數據驗證產品價值。具備從感測器接線、Node-RED 流程編排到 LINE Bot 介面設計的端到端整合經驗。
+          </p>
+          <h4 style="font-size: 0.95rem; margin-bottom: 8px;">證照與語言能力</h4>
+          <div class="tags">
+            <span class="tag">資料庫證照</span>
+            <span class="tag">EPCIE</span>
+            <span class="tag">CSEPT</span>
+            <span class="tag">TOEIC 550</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="eyebrow">Skills</div>
+        <h2>技術棧與工具</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>AI 與數據分析</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Keras</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">XGBoost / LightGBM</span>
+            <span class="tag">R 語言迴歸分析</span>
+            <span class="tag">RAG / LangChain</span>
+            <span class="tag">Ollama / SLM</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>物聯網與產品整合</h3>
+          <div class="tags">
+            <span class="tag">ESP32 / Arduino</span>
+            <span class="tag">LD2410 感測器</span>
+            <span class="tag">MQTT</span>
+            <span class="tag">Node-RED</span>
+            <span class="tag">LINE Messaging API</span>
+            <span class="tag">Flex Message / Quick Reply</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Telegram Bot</span>
+            <span class="tag">HTML / CSS / JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="eyebrow">Projects</div>
+        <h2>精選作品</h2>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">全部作品</button>
+        <button class="filter-btn" data-filter="iot">物聯網 / 硬體</button>
+        <button class="filter-btn" data-filter="ai">AI / 數據分析</button>
+        <button class="filter-btn" data-filter="app">應用 / 介面</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-category="iot app">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">IoT &amp; LINE Bot</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>走出睏境：無感式睡眠監測與減壓反饋系統</h3>
+            <p>產業新尖兵計畫佳作。負責 LINE Bot 介面設計與實作，整合 Quick Reply 睡眠自評流程與七日睡眠紀錄追蹤，提供減壓回饋。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">LINE API</span>
+            <span class="tag">Node-RED</span>
+            <span class="tag">LD2410</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="iot">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">畢業專題</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>可攜式 PPG 心率與血氧量測預警系統</h3>
+            <p>以 ESP32 打造的低成本健康監測裝置，支援即時心率與血氧偵測，異常數值自動透過 Telegram 推播預警通知。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">PPG</span>
+            <span class="tag">Telegram Bot</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">電腦視覺</span>
+              <span class="project-year">大學專題</span>
+            </div>
+            <h3>CNN 貓狗影像辨識與模型分析</h3>
+            <p>建置卷積神經網路進行影像分類，比較不同模型參數與資料前處理策略對辨識準確率的影響。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">CNN</span>
+            <span class="tag">Deep Learning</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">統計分析</span>
+              <span class="project-year">大學專題</span>
+            </div>
+            <h3>FOB 油價與採購量迴歸分析</h3>
+            <p>使用 R 語言對 FOB 油價、採購量與時間趨勢進行迴歸建模，協助評估價格波動與採購決策關聯。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">R</span>
+            <span class="tag">Regression</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="iot">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">智慧監測</span>
+              <span class="project-year">大學專題</span>
+            </div>
+            <h3>智慧建築傾斜監測與物聯網系統</h3>
+            <p>結合感測元件與物聯網通訊協定，即時回傳建築物傾斜數據以強化安全監測與早期預警能力。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">IoT</span>
+            <span class="tag">MQTT</span>
+            <span class="tag">Sensor</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="app">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">互動應用</span>
+              <span class="project-year">自主開發</span>
+            </div>
+            <h3>TOEIC 單字互動學習網頁</h3>
+            <p>打造輕量級單字卡與測驗網頁工具，協助自己系統化記憶多益高頻單字並即時檢視答題成效。</p>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">RWD</span>
+            <span class="tag">UI/UX</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="eyebrow">Contact</div>
+        <h2>聯絡方式</h2>
+      </div>
+      <div class="contact-box">
+        <div>
+          <h3>歡迎交流與合作</h3>
+          <p style="color: var(--muted); font-size: 0.95rem; margin-top: 8px;">
+            若你有 Product Owner、AIoT 系統整合或跨領域專案合作機會，歡迎透過以下方式與我聯繫。
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span id="emailText">your.name@example.com</span>
+              <button class="copy-btn" data-copy="your.name@example.com">複製 Email</button>
+            </div>
+            <div class="contact-item">
+              <span>LinkedIn：linkedin.com/in/your-profile</span>
+              <a class="copy-btn" href="https://www.linkedin.com" target="_blank" rel="noopener">前往</a>
+            </div>
+            <div class="contact-item">
+              <span>GitHub：github.com/your-username</span>
+              <a class="copy-btn" href="https://github.com" target="_blank" rel="noopener">前往</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="senderName">你的稱呼</label>
+            <input type="text" id="senderName" placeholder="例如：王小明" required />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail">你的 Email</label>
+            <input type="email" id="senderEmail" placeholder="name@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">訊息內容</label>
+            <textarea id="senderMessage" rows="4" placeholder="請簡述想交流的主題或職缺資訊..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">產生郵件草稿（無後端）</button>
+          <div class="form-note" id="formNote">此表單為純前端版本，送出後將開啟預設郵件程式。</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Portfolio · 單一 HTML 檔案建置（無後端 / 無 API 金鑰）
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Project Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const categories = card.dataset.category.split(' ');
+          const show = filter === 'all' || categories.includes(filter);
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy Email Button
+    document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = '已複製！';
+          setTimeout(() => (btn.textContent = original), 1800);
+        } catch {
+          alert('請手動複製：' + text);
+        }
+      });
+    });
+
+    // Frontend-only Contact Form (mailto)
+    const contactForm = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent(`來自作品集網站的聯繫 — ${name}`);
+      const body = encodeURIComponent(`姓名：${name}\nEmail：${email}\n\n訊息內容：\n${message}`);
+      window.location.href = `mailto:your.name@example.com?subject=${subject}&body=${body}`;
+      formNote.textContent = '已嘗試開啟你的郵件程式，若未自動開啟，請直接複製左側 Email。';
+    });
+  </script>
+</body>
+</html>
